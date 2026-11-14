@@ -36,6 +36,7 @@ in
     ./programs/mc.nix
     ./programs/zsh.nix
     ./programs/git.nix
+    ./programs/tmux.nix
   ] ++ protoHost.hmModules;
   # gtk.gtk4.theme = config.gtk.theme;
   # The home.packages option allows you to install Nix packages into your
