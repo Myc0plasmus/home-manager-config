@@ -35,6 +35,7 @@ in
   imports = [
     ./programs/mc.nix
     ./programs/zsh.nix
+    ./programs/nushell.nix
     ./programs/git.nix
     ./programs/tmux.nix
   ] ++ protoHost.hmModules;
