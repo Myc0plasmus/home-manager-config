@@ -103,6 +103,32 @@
           hints "dark_gray"
         ))
       )
+
+      # Command highlighting
+      $env.config.highlight_resolved_externals = true
+      $env.config.color_config.shape_external = "white"
+      $env.config.color_config.shape_external_resolved = "#B00404"
+
+      # Nushell commands and built-ins
+      $env.config.color_config.shape_internalcall = "#B00404"
+
+      # Paths
+      $env.config.color_config.shape_filepath = {
+          fg: "#FFA500"
+      }
+      $env.config.color_config.shape_directory = {
+          fg: "#FFA500"
+      }
+
+      # Arguments and strings
+      $env.config.color_config.shape_literal = "cyan"
+      $env.config.color_config.shape_string = "green"
+
+      # Arguments to external commands
+      $env.config.color_config.shape_externalarg = "cyan"
+
+      # Flags
+      $env.config.color_config.shape_flag = "white"
     '';
   };
 }
