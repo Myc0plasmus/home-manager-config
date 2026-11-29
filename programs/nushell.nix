@@ -45,24 +45,24 @@
       # -----------------------------------------
 
       $env.PROMPT_COMMAND = {||
-        let username = ($env.USER? | default "user")
-        let current_path = $env.PWD
+          let username = ($env.USER? | default "user")
+          let current_path = $env.PWD
 
-        let short_path = if ($current_path | str starts-with $nu.home-dir) {
-          $current_path | str replace $nu.home-dir "~"
-        } else {
-          $current_path
-        }
+          let short_path = if ($current_path | str starts-with $nu.home-dir) {
+              $current_path | str replace $nu.home-dir "~"
+          } else {
+              $current_path
+          }
 
-        let red = (ansi -e '38;2;176;4;4m')
-        let white = (ansi white)
-        let reset = (ansi reset)
+          let reset = (ansi reset)
+          let white = (ansi white)
+          let white_bold = (ansi -e {fg: white, attr: bold})
+          let red = (ansi -e {fg: "#B00404"})
 
-        $"($white)[($username):($red)($short_path)($white)]($reset)"
+          $"($reset)($white)[($white_bold)($username)($reset)($white):($red)($short_path)($reset)($white)]($reset)"
       }
-
       # -----------------------------------------
-      # Custom prompt
+      # Custom right-prompt
       # -----------------------------------------
       $env.PROMPT_COMMAND_RIGHT = {||
         let branch_result = (^git rev-parse --abbrev-ref HEAD | complete)
@@ -78,8 +78,8 @@
             not ($status_result.stdout | str trim | is-empty)
           )
 
-          let orange = (ansi -e '38;2;255;165;0m')
-          let red = (ansi -e '38;2;176;4;4m')
+          let orange = (ansi -e {fg: "#FFA500", attr: bold})
+          let red = (ansi -e {fg: "#B00404", attr: bold})
           let reset = (ansi reset)
 
           let marker = if $dirty { $"($red)*" } else { "" }
@@ -88,10 +88,10 @@
         }
       }
 
-      $env.PROMPT_INDICATOR = "$ "
-      $env.PROMPT_INDICATOR_VI_INSERT = "$ "
-      $env.PROMPT_INDICATOR_VI_NORMAL = "$ "
-      $env.PROMPT_MULTILINE_INDICATOR = "::: "
+      $env.PROMPT_INDICATOR = $"(ansi white)$ (ansi reset)"
+      $env.PROMPT_INDICATOR_VI_INSERT = $"(ansi white)$ (ansi reset)"
+      $env.PROMPT_INDICATOR_VI_NORMAL = $"(ansi white)$ (ansi reset)"
+      $env.PROMPT_MULTILINE_INDICATOR = $"(ansi white)::: (ansi reset)"
 
       # -----------------------------------------
       # History-based autosuggestions
