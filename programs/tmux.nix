@@ -30,6 +30,7 @@
         };
         nixos = {
           name = "nixos"; 
+          root = "~/Documents/nix/home-manager-config";
           windows = [
             {
               nixos = {
