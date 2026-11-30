@@ -1,5 +1,5 @@
 
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   home.packages = [
@@ -44,7 +44,25 @@
       # Custom prompt
       # -----------------------------------------
 
+      $env.THEME = {
+        prompt_text_color: "white"
+        prompt_username_color: "white"
+        prompt_path_color: "#B00404"
+        git_branch_color: "#FFA500"
+        git_marker_color: "#B00404"
+        filepath_color: "#FFA500"
+        string_color: "green"
+        resolved_command_color: "#B00404"
+        unresolved_command_color: "white"
+        flag_color: "white"
+        literal_color: "cyan"
+        argument_color: "cyan"
+      
+      }
+
       $env.PROMPT_COMMAND = {||
+          let theme = $env.THEME
+
           let username = ($env.USER? | default "user")
           let current_path = $env.PWD
 
@@ -55,21 +73,24 @@
           }
 
           let reset = (ansi reset)
-          let white = (ansi white)
-          let white_bold = (ansi -e {fg: white, attr: bold})
-          let red = (ansi -e {fg: "#B00404"})
+          let prompt_text_fmt = (ansi $theme.prompt_text_color)
+          let prompt_username_fmt = (ansi -e {fg: $theme.prompt_username_color, attr: bold})
+          let prompt_path_fmt = (ansi -e {fg: $theme.prompt_path_color})
 
-          $"($reset)($white)[($white_bold)($username)($reset)($white):($red)($short_path)($reset)($white)]($reset)"
+          $"($reset)($prompt_text_fmt)[($prompt_username_fmt)($username)($reset)($prompt_text_fmt):($prompt_path_fmt)($short_path)($reset)($prompt_text_fmt)]($reset)"
       }
       # -----------------------------------------
       # Custom right-prompt
       # -----------------------------------------
       $env.PROMPT_COMMAND_RIGHT = {||
+        let theme = $env.THEME
+
         let branch_result = (^git rev-parse --abbrev-ref HEAD | complete)
 
         if $branch_result.exit_code != 0 {
           ""
         } else {
+
           let branch = ($branch_result.stdout | str trim)
           let status_result = (^git status --porcelain | complete)
 
@@ -78,20 +99,20 @@
             not ($status_result.stdout | str trim | is-empty)
           )
 
-          let orange = (ansi -e {fg: "#FFA500", attr: bold})
-          let red = (ansi -e {fg: "#B00404", attr: bold})
+          let git_branch_fmt = (ansi -e {fg: $theme.git_branch_color, attr: bold})
+          let git_marker_fmt = (ansi -e {fg: $theme.git_marker_color, attr: bold})
           let reset = (ansi reset)
 
-          let marker = if $dirty { $"($red)*" } else { "" }
+          let marker = if $dirty { $"($git_marker_fmt)*" } else { "" }
 
-          $"($orange)($branch)($marker)($reset)   "
+          $"($git_branch_fmt)($branch)($marker)($reset)   "
         }
       }
 
-      $env.PROMPT_INDICATOR = $"(ansi white)$ (ansi reset)"
-      $env.PROMPT_INDICATOR_VI_INSERT = $"(ansi white)$ (ansi reset)"
-      $env.PROMPT_INDICATOR_VI_NORMAL = $"(ansi white)$ (ansi reset)"
-      $env.PROMPT_MULTILINE_INDICATOR = $"(ansi white)::: (ansi reset)"
+      $env.PROMPT_INDICATOR = $"(ansi $env.THEME.prompt_text_color)$ (ansi reset)"
+      $env.PROMPT_INDICATOR_VI_INSERT = $"(ansi $env.THEME.prompt_text_color)$ (ansi reset)"
+      $env.PROMPT_INDICATOR_VI_NORMAL = $"(ansi $env.THEME.prompt_text_color)$ (ansi reset)"
+      $env.PROMPT_MULTILINE_INDICATOR = $"(ansi $env.THEME.prompt_text_color)::: (ansi reset)"
 
       # -----------------------------------------
       # History-based autosuggestions
@@ -106,29 +127,30 @@
 
       # Command highlighting
       $env.config.highlight_resolved_externals = true
-      $env.config.color_config.shape_external = "white"
-      $env.config.color_config.shape_external_resolved = "#B00404"
+      $env.config.color_config.shape_external = $env.THEME.unresolved_command_color
+      $env.config.color_config.shape_external_resolved = $env.THEME.resolved_command_color
+
 
       # Nushell commands and built-ins
-      $env.config.color_config.shape_internalcall = "#B00404"
+      $env.config.color_config.shape_internalcall = $env.THEME.resolved_command_color
 
       # Paths
       $env.config.color_config.shape_filepath = {
-          fg: "#FFA500"
+          fg: $env.THEME.filepath_color
       }
       $env.config.color_config.shape_directory = {
-          fg: "#FFA500"
+          fg: $env.THEME.filepath_color
       }
 
       # Arguments and strings
-      $env.config.color_config.shape_literal = "cyan"
-      $env.config.color_config.shape_string = "green"
+      $env.config.color_config.shape_literal = $env.THEME.literal_color
+      $env.config.color_config.shape_string = $env.THEME.filepath_color
 
       # Arguments to external commands
-      $env.config.color_config.shape_externalarg = "cyan"
+      $env.config.color_config.shape_externalarg = $env.THEME.filepath_color 
 
       # Flags
-      $env.config.color_config.shape_flag = "white"
+      $env.config.color_config.shape_flag = $env.THEME.flag_color
     '';
   };
 }
