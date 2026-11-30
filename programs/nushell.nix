@@ -1,5 +1,5 @@
 
-{ config, pkgs, ... }:
+{ config, pkgs, protoHost, ... }:
 
 {
   home.packages = [
@@ -12,6 +12,11 @@
 
   programs.nushell = {
     enable = true;
+
+    environmentVariables = {
+        NH_FLAKE = "/etc/nixos";
+        HM_MODULE_PATH = "/home/${protoHost.username}/Documents/nix";
+    } // config.home.sessionVariables;
 
     settings = {
       show_banner = false;
