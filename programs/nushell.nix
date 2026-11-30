@@ -149,10 +149,10 @@
 
       # Arguments and strings
       $env.config.color_config.shape_literal = $env.THEME.literal_color
-      $env.config.color_config.shape_string = $env.THEME.filepath_color
+      $env.config.color_config.shape_string = $env.THEME.string_color
 
       # Arguments to external commands
-      $env.config.color_config.shape_externalarg = $env.THEME.filepath_color 
+      $env.config.color_config.shape_externalarg = $env.THEME.argument_color 
 
       # Flags
       $env.config.color_config.shape_flag = $env.THEME.flag_color
