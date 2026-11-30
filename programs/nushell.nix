@@ -13,10 +13,7 @@
   programs.nushell = {
     enable = true;
 
-    environmentVariables = {
-        NH_FLAKE = "/etc/nixos";
-        HM_MODULE_PATH = "/home/${protoHost.username}/Documents/nix";
-    } // config.home.sessionVariables;
+    loadSessionVariables = true;
 
     settings = {
       show_banner = false;
