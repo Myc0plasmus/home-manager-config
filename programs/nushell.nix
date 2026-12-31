@@ -17,6 +17,7 @@
 
     settings = {
       show_banner = false;
+      use_kitty_protocol = true;
 
       # History
       history = {
