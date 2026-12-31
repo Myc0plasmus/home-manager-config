@@ -18,6 +18,8 @@
     settings = {
       show_banner = false;
       use_kitty_protocol = true;
+      edit_mode = "vi";
+      buffer_editor = "nvim";
 
       # History
       history = {
