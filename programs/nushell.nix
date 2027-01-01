@@ -71,8 +71,8 @@
         flag_color: "white"
         literal_color: "cyan"
         argument_color: "cyan"
-      
       }
+      $env.CARAPACE_BRIDGES = "zsh"
 
       $env.PROMPT_COMMAND = {||
           let theme = $env.THEME
