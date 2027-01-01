@@ -10,6 +10,10 @@
     pkgs.porsmo
   ];
 
+  stylix.targets = {
+    nushell.enable = false;
+  };
+
   programs.nushell = {
     enable = true;
 
